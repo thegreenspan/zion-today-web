@@ -113,6 +113,39 @@
     "whale",
     "swallow"
    ]
+  },
+  {
+   "k": "lives",
+   "en": "Elef’s Lives",
+   "he": "החיים של אלף",
+   "den": "Your old lives hold the doors open for your new one. 20 puzzles.",
+   "dhe": "החיים הקודמים מחזיקים את הדלתות פתוחות לחיים החדשים. 20 חידות.",
+   "age": 10,
+   "pics": [
+    "c-lives"
+   ]
+  },
+  {
+   "k": "vault",
+   "en": "Gematria Vault",
+   "he": "כספת הגימטריה",
+   "den": "Crack 11 vaults with letters that are numbers.",
+   "dhe": "פורצים 11 כספות עם אותיות שהן מספרים.",
+   "age": 10,
+   "pics": [
+    "c-vault"
+   ]
+  },
+  {
+   "k": "world",
+   "en": "Make a World",
+   "he": "לברוא עולם",
+   "den": "Seven days, a living world, and it can go wrong.",
+   "dhe": "שבעה ימים, עולם חי, והוא יכול גם להשתבש.",
+   "age": 10,
+   "pics": [
+    "c-world"
+   ]
   }
  ],
  "sections": [
