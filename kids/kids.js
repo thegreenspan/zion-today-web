@@ -5,6 +5,9 @@ const Q=new URLSearchParams(location.search);
 let LANG=/^(he|en)$/.test(Q.get('lang')||'')?Q.get('lang'):store.get('lang')||(navigator.language?.startsWith('he')?'he':'en');store.set('lang',LANG);
 const T=(en,he)=>LANG==='he'?he:en;
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='he'?'rtl':'ltr';
+// Inside the app or the site, moving between pages leaves no history, so the back button always reaches the page that holds the lock.
+const inside=window.parent!==window,nav=u=>inside?location.replace(u):location.href=u;
+if(inside){window.parent.postMessage({zk:/(pairs|sparks|puzzle)\.html$/.test(location.pathname)?'game':'hub'},'*');document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a){e.preventDefault();nav(a.href)}})}
 const $=(s,r=document)=>r.querySelector(s);
 const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props))k in e&&k!=='style'?e[k]=v:e.setAttribute(k,v);e.append(...kids);return e};
 const ICON={back:'M15 5l-7 7 7 7',on:'M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11',off:'M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4',x:'M6 6l12 12M18 6L6 18',play:'M8 5l11 7-11 7z'};
