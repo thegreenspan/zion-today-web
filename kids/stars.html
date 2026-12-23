@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Yosef’s Stars</title><meta name="robots" content="noindex"><link rel="icon" href="../favicon.png"><link rel="stylesheet" href="kids.css"></head><body class="dk"><header class="top"></header><div id="w"><canvas id="c" aria-label="Game"></canvas></div><script src="kids.js"></script><script src="elef.js"></script><script src="stage.js"></script><script>
+topBar(T('Yosef’s Stars','הכוכבים של יוסף'));
+const hex=[...Array(12)].map((_,i)=>{const a=-Math.PI/2+i*Math.PI/6,r=i%2?24:42;return[50+Math.cos(a)*r,50+Math.sin(a)*r]});
+const S=[
+{p:[[50,14],[92,80],[63,80],[50,48],[37,80],[8,80]],n:['Avraham’s tent','האוהל של אברהם'],s:['He sat at the door of the tent, waiting for guests.','הוא ישב בפתח האוהל וחיכה לאורחים.','Bereishit 18:1-2','בראשית יח, א-ב']},
+{p:[[15,78],[10,32],[30,54],[50,20],[70,54],[90,32],[85,78]],n:['A crown','כתר'],s:['The crown of a good name is higher than all the others.','כתר שם טוב עולה על כולם.','Pirkei Avot 4:13','פרקי אבות ד, יג']},
+{p:[[38,90],[38,50],[47,50],[39,33],[50,10],[61,33],[53,50],[62,50],[62,90]],n:['A candle','נר'],s:['The soul of a person is God’s candle.','נר ה׳ נשמת אדם.','Mishlei 20:27','משלי כ, כז']},
+{p:[[8,50],[28,50],[28,32],[50,14],[72,32],[72,50],[92,50],[80,80],[20,80]],n:['Noach’s ark','התיבה של נח'],s:['Make yourself an ark.','עשה לך תיבת עצי גופר.','Bereishit 6:14','בראשית ו, יד']},
+{p:[[88,48],[70,32],[46,28],[27,42],[8,26],[14,49],[8,74],[27,58],[46,70],[70,66]],n:['A fish','דג'],s:['Be many and fill the seas.','פרו ורבו ומלאו את המים בימים.','Bereishit 1:22','בראשית א, כב']},
+{p:[[8,44],[28,38],[36,12],[56,38],[74,28],[93,38],[80,48],[66,68],[44,72],[34,88],[24,62]],n:['A dove','יונה'],s:['Like a dove to its window, everyone flies home.','וכיונים אל ארובותיהם.','Yeshayahu 60:8','ישעיהו ס, ח']},
+{p:hex,n:['A star','כוכב'],s:['A star will rise from Yaakov.','דרך כוכב מיעקב.','Bamidbar 24:17','במדבר כד, יז']}];
+const HN=['א','ב','ג','ד','ה','ו','ז','ח','ט','י','י״א','י״ב'];let k=+(store.get('ystars')||0)%S.length,G,run=false,bgS=[...Array(90)].map(()=>[Math.random(),Math.random(),Math.random()]);
+function start(){G={i:0,bad:-1,sh:0,done:0,err:0};bits=[];says=[]}
+const pt=i=>{const[a,b]=S[k].p[i],s=Math.min(W-40,H-150);return[W/2+(a-50)/100*s,H/2+12+(b-50)/100*s]};
+function step(d){G.sh=Math.max(0,G.sh-d*3);if(G.done)G.done=Math.min(1,G.done+d*1.4)}
+function tapAt(px,py){if(!run||G.done)return;let b=-1,bd=40;S[k].p.forEach((_,i)=>{if(i<G.i)return;const[a,c2]=pt(i),D=Math.hypot(a-px,c2-py);if(D<bd){bd=D;b=i}});if(b<0)return;if(b===G.i){const[a,e]=pt(b);G.i++;burst(a,e,9);tone([392,440,494,523,587,659,698,784,880,988,1047,1175][b],0,.4,'triangle',.14);if(G.i===S[k].p.length){G.done=.01;setTimeout(SND.win,200);setTimeout(won,1900)}}else{G.bad=b;G.sh=1;G.err++;SND.no()}}
+function won(){const o=S[k],s=G.err<2?2:1;addStars(s);popup([starRow(s),el('h2',{},T(...o.n)),el('p',{},T(o.s[0],o.s[1])),src(o.s[2],o.s[3])],[[T('Next picture','הציור הבא'),()=>{k=(k+1)%S.length;store.set('ystars',k);start()}],more])}
+function draw(d){sky(.8);for(const[a,b,e]of bgS){x.globalAlpha=.25+.5*Math.abs(Math.sin(clock*(.4+e)+e*9));x.fillStyle='#fff';x.beginPath();x.arc(a*W,b*H,.7+e*1.3,0,7);x.fill()}x.globalAlpha=1;const n=S[k].p.length;x.lineJoin=x.lineCap='round';x.beginPath();for(let i=0;i<G.i;i++)x[i?'lineTo':'moveTo'](...pt(i));if(G.done){x.closePath();x.fillStyle=`rgba(255,215,94,${G.done*.45})`;x.shadowColor='#ffd75e';x.shadowBlur=40*G.done;x.fill();x.shadowBlur=0}x.strokeStyle='#ffe39a55';x.lineWidth=11;x.stroke();x.strokeStyle='#fff6d0';x.lineWidth=3.5;x.stroke();
+  for(let i=0;i<n;i++){const[a,b]=pt(i),q=i===G.bad?Math.sin(G.sh*30)*G.sh*7:0,nx=i===G.i;spark(x,a+q,b,i<G.i?12:nx?13+Math.sin(clock*5)*3:9,i>=G.i&&!nx);if(!G.done){const[mx,my]=[W/2,H/2+12],D=Math.hypot(a-mx,b-my)||1,ux=a+q+(a-mx)/D*25,uy=b+(b-my)/D*25+9;x.globalAlpha=i<G.i?.4:1;txt(HN[i],ux,uy,28,nx?'#ffe39a':'#fff');if(LANG==='en'){x.font='700 12px system-ui';x.fillStyle='#d9ccff';x.fillText(i+1,ux,uy+14)}x.globalAlpha=1}}
+  txt(G.done?T(...S[k].n):T('What is in the sky?','מה יש בשמיים?'),W/2,40,27,'#ffe39a');txt(`\u2066${k+1} / ${S.length}\u2069`,W/2,H-14,17,'#ffffffcc',null);extras(d)}
+c.addEventListener('pointerdown',e=>tapAt(...at(e)));start();loop(step,draw);
+popup([el('h2',{},T('Yosef’s Stars','הכוכבים של יוסף')),el('p',{},T('Yosef dreamed about stars. Tap them in order, א ב ג, and find the picture hiding in the sky.','יוסף חלם על כוכבים. לוחצים עליהם לפי הסדר, א ב ג, ומגלים איזה ציור מסתתר בשמיים.')),src('Bereishit 37:9','בראשית לז, ט')],[[T('Play','לשחק'),()=>{run=true}]]);
+</script></body></html>
