@@ -115,6 +115,17 @@
    ]
   },
   {
+   "k": "names",
+   "en": "Shlomo and the Sparks",
+   "he": "שלמה והניצוצות",
+   "den": "An RPG. Name the animals, listen to the shedim, build a world.",
+   "dhe": "משחק תפקידים. קוראים לחיות בשם, מקשיבים לשדים, בונים עולם.",
+   "age": 9,
+   "pics": [
+    "c-names"
+   ]
+  },
+  {
    "k": "moses",
    "en": "Let My People Go",
    "he": "שלח את עמי",
