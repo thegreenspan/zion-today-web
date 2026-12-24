@@ -49,7 +49,7 @@ function man(k,f){const id=k+f;if(SPR[id])return SPR[id];const m=MEN[k],a=mkc(24
   const c=mkc(24,28),z=c.getContext('2d'),sh=mkc(24,28),y=sh.getContext('2d');y.drawImage(a,0,0);y.globalCompositeOperation='source-in';y.fillStyle='#160d26';y.fillRect(0,0,24,28);for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]])z.drawImage(sh,i,j);z.drawImage(a,0,0);return SPR[id]=c}
 function put(g,k,f,x,y,dir,al=1){const s=man(k,f);g.save();g.globalAlpha=al;g.translate(Math.round(x),Math.round(y));if(dir<0)g.scale(-1,1);g.drawImage(s,-12,-28);g.restore()}
 const PX={
-lamb:['...wwwww...','..wwwwwwww.','.wwwwwwwwkk','.wwwwwwwkek','.wwwwwwwkkk','..wwwwwww..','..k..k.k...','..k..k.k...'],
+lamb:['........k.k.','.......kk...','w.....wwww..','.wwwwwwwkww.','.wwwwwwwwwk.','.wwwwwww.w..','.ww..www....','.k.k.k.k....','.k.k.k.k....'],
 frog:['..ee.....ee..','.gkeg...gkeg.','.ggggggggggg.','ggglggggglggg','ggllggggglllg','gggggmmmggggg','.gllllllllgg.','ggg.ggggg.ggg','gg...ggg...gg'],
 croc:['...........gg.......','..e.......gggg......','.gegggggggggggggg...','ggggggggggggggggggg.','gtgtgtgggllllllggggg'],
 horse:['..............bb..','.............bbkb.','............bbbbbb','.m..........bbb.bb','mbbbbbbbbbbbbbb...','mbbbbbbbbbbbbb....','m.bbbbbbbbbbb.....','..bb.bb...bb.bb...','..b...b..b....b...','.bb...bb.b....bb..']},PC={w:'#fff8ec',k:'#3a2a24',e:'#fff6c8',g:'#4fae3f',l:'#b4e67a',m:'#2d6b2a',t:'#fff',b:'#8a4a2a'},PS={};
